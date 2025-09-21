@@ -15,7 +15,7 @@ int main() {
     string className;
     cout << "Enter number of students: ";
     cin >> numStudents;
-    student* students = new student[numStudents];\
+    student* students = new student[numStudents];
 
     for (int i = 0; i < numStudents; i++) {
         cout << "\n\nStudent #" << i+1 << endl;
@@ -42,7 +42,8 @@ int main() {
         for(int e = 0; e < students[i].numClasses; e++) {
             cout << students[i].classes[e] << ", ";
         }
+        delete[] students[i].classes;
         cout << endl << endl;
     }
-
+    delete[] students;
 }
